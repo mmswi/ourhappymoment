@@ -45,7 +45,7 @@ export const seedDefaultSite = async (weddingId: string): Promise<void> => {
           type,
           sortOrder: i,
           isVisible: type === 'hero', // only hero visible by default until the couple fills sections
-          content: { ro: {}, en: {} },
+          content: { ro: {} },
         })
         .onConflictDoNothing({
           target: [weddingPageSections.weddingPageId, weddingPageSections.type],

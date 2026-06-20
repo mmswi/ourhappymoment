@@ -11,7 +11,7 @@ import type { EditorSection } from '@/features/website/server/queries'
 import { useTranslations } from '@/i18n/client'
 
 type DraftContent = { headline: string; body: string }
-type Draft = { isVisible: boolean; ro: DraftContent; en: DraftContent }
+type Draft = { isVisible: boolean; ro: DraftContent }
 
 const toDraft = (section: EditorSection): Draft => {
   const content = (section.content ?? {}) as Record<string, Record<string, unknown>>
@@ -19,7 +19,7 @@ const toDraft = (section: EditorSection): Draft => {
     headline: String(content[loc]?.headline ?? ''),
     body: String(content[loc]?.body ?? ''),
   })
-  return { isVisible: section.isVisible, ro: pick('ro'), en: pick('en') }
+  return { isVisible: section.isVisible, ro: pick('ro') }
 }
 
 export const WebsiteEditor = ({
@@ -48,7 +48,7 @@ export const WebsiteEditor = ({
         weddingId,
         type,
         isVisible: draft.isVisible,
-        content: { ro: draft.ro, en: draft.en },
+        content: { ro: draft.ro },
       })
       router.refresh()
     })
@@ -87,7 +87,7 @@ export const WebsiteEditor = ({
               />
               {t('website.editor.visible')}
             </label>
-            <Field id={`ro-h-${section.id}`} label={`${t('website.editor.headline')} (RO)`}>
+            <Field id={`ro-h-${section.id}`} label={t('website.editor.headline')}>
               {(aria) => (
                 <Input
                   value={draft.ro.headline}
@@ -98,23 +98,12 @@ export const WebsiteEditor = ({
                 />
               )}
             </Field>
-            <Field id={`ro-b-${section.id}`} label={`${t('website.editor.body')} (RO)`}>
+            <Field id={`ro-b-${section.id}`} label={t('website.editor.body')}>
               {(aria) => (
                 <Textarea
                   value={draft.ro.body}
                   onChange={(e) =>
                     update(section.type, { ro: { ...draft.ro, body: e.target.value } })
-                  }
-                  {...aria}
-                />
-              )}
-            </Field>
-            <Field id={`en-h-${section.id}`} label={`${t('website.editor.headline')} (EN)`}>
-              {(aria) => (
-                <Input
-                  value={draft.en.headline}
-                  onChange={(e) =>
-                    update(section.type, { en: { ...draft.en, headline: e.target.value } })
                   }
                   {...aria}
                 />

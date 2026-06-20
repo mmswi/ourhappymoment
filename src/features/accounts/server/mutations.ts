@@ -2,6 +2,7 @@ import 'server-only'
 import { eq } from 'drizzle-orm'
 import { users } from '@/features/accounts/schema/users'
 import { hashPassword, verifyPassword } from '@/lib/auth/password'
+import type { ActiveLocale } from '@/i18n/config'
 import { db } from '@/lib/db/client'
 
 export type UserRow = typeof users.$inferSelect
@@ -10,7 +11,7 @@ type CreateUserInput = {
   name: string
   email: string
   password: string
-  locale: 'ro' | 'en'
+  locale: ActiveLocale
 }
 
 export const findUserByEmail = async (email: string): Promise<UserRow | null> => {
@@ -34,7 +35,7 @@ export const createUser = async ({
 
 export const updateProfile = async (
   userId: string,
-  { name, locale }: { name: string; locale: 'ro' | 'en' },
+  { name, locale }: { name: string; locale: ActiveLocale },
 ): Promise<void> => {
   await db.update(users).set({ name, locale, updatedAt: new Date() }).where(eq(users.id, userId))
 }

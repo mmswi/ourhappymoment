@@ -4,10 +4,8 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'ourhappymoment',
-  description: 'Plan your wedding end to end.',
+  description: 'Planifică-ți nunta de la cap la coadă.',
 }
-
-const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE ?? 'ro'
 
 // Font wiring: --font-sans is consumed by tailwind.config.ts. The concrete self-hosted
 // typeface (via next/font/local) is a 12-design-system decision; until then the Tailwind
@@ -17,7 +15,7 @@ const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE ?? 'ro'
 // Next requires a default export for layout.tsx (the single sanctioned exception).
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html lang={defaultLocale}>
+    <html lang="ro">
       <body className="font-body antialiased">
         <LiveRegionProvider>{children}</LiveRegionProvider>
       </body>

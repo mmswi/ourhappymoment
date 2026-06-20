@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { activeLocaleSchema } from '@/i18n/config'
 
 // Password strength: ≥10 chars with at least one letter and one digit (kept simple + testable).
 export const passwordSchema = z
@@ -10,7 +11,7 @@ export const registerSchema = z.object({
   name: z.string().min(1).max(120),
   email: z.email(),
   password: passwordSchema,
-  locale: z.enum(['ro', 'en']).default('ro'),
+  locale: activeLocaleSchema.default('ro'),
 })
 export type RegisterInput = z.infer<typeof registerSchema>
 
@@ -22,7 +23,7 @@ export type LoginInput = z.infer<typeof loginSchema>
 
 export const updateProfileSchema = z.object({
   name: z.string().min(1).max(120),
-  locale: z.enum(['ro', 'en']),
+  locale: activeLocaleSchema,
 })
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>
 

@@ -1,14 +1,15 @@
 import { z } from 'zod'
 
-// Locale set is the 00 §7 enum. ACTIVE_LOCALES ship now; the rest are catalogued-but-hidden.
+// Locale set is the 00 §7 enum. Romanian-only product: only `ro` is active; en/de/it/fr stay
+// catalogued-but-hidden (re-add to ACTIVE_LOCALES to ship them — no other change needed).
 export const LOCALE_VALUES = ['ro', 'en', 'de', 'it', 'fr'] as const
-export const ACTIVE_LOCALES = ['ro', 'en'] as const
+export const ACTIVE_LOCALES = ['ro'] as const
 export const DEFAULT_LOCALE = 'ro' as const
 
 export const localeSchema = z.enum(LOCALE_VALUES)
 export type Locale = z.infer<typeof localeSchema>
 
-export const activeLocaleSchema = z.enum(['ro', 'en'])
+export const activeLocaleSchema = z.enum(ACTIVE_LOCALES)
 export type ActiveLocale = z.infer<typeof activeLocaleSchema>
 
 type LocaleMeta = {

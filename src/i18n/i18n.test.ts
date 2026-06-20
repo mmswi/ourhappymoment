@@ -38,28 +38,42 @@ describe('ICU formatMessage', () => {
 })
 
 describe('resolveLocale precedence', () => {
-  it('explicit beats user beats wedding beats accept-language beats default', () => {
-    expect(resolveLocale({ explicit: 'en', userLocale: 'ro' })).toEqual({
-      locale: 'en',
+  // Romanian-only product: `ro` is the single active locale, so every resolution lands on `ro`.
+  // The precedence *order* is still observable via the reported source.
+  it('reports the highest-precedence source that supplied the active locale', () => {
+    expect(resolveLocale({ explicit: 'ro', userLocale: 'ro' })).toEqual({
+      locale: 'ro',
       source: 'explicit',
     })
-    expect(resolveLocale({ userLocale: 'en', weddingLocale: 'ro' })).toEqual({
-      locale: 'en',
+    expect(resolveLocale({ userLocale: 'ro', weddingLocale: 'ro' })).toEqual({
+      locale: 'ro',
       source: 'user',
     })
-    expect(resolveLocale({ weddingLocale: 'en', acceptLanguage: 'ro' })).toEqual({
-      locale: 'en',
+    expect(resolveLocale({ weddingLocale: 'ro' })).toEqual({
+      locale: 'ro',
       source: 'wedding',
     })
-    expect(resolveLocale({ acceptLanguage: 'en-US,en;q=0.9' })).toEqual({
-      locale: 'en',
+    expect(resolveLocale({ acceptLanguage: 'ro-RO,ro;q=0.9' })).toEqual({
+      locale: 'ro',
       source: 'accept-language',
     })
     expect(resolveLocale({})).toEqual({ locale: 'ro', source: 'default' })
   })
 
-  it('ignores invalid or inactive locales', () => {
-    expect(resolveLocale({ explicit: 'de', userLocale: 'en' }).locale).toBe('en') // de not active
+  it('falls through inactive/invalid locales to the next active hit (or default)', () => {
+    // `en` is catalogued but inactive: an explicit `en` is skipped, the active `ro` user wins.
+    expect(resolveLocale({ explicit: 'en', userLocale: 'ro' })).toEqual({
+      locale: 'ro',
+      source: 'user',
+    })
+    expect(resolveLocale({ acceptLanguage: 'en-US,en;q=0.9' })).toEqual({
+      locale: 'ro',
+      source: 'default',
+    })
+    expect(resolveLocale({ explicit: 'de', userLocale: 'en' })).toEqual({
+      locale: 'ro',
+      source: 'default',
+    }) // neither de nor en active
     expect(resolveLocale({ explicit: 'zzz' }).locale).toBe('ro')
   })
 })

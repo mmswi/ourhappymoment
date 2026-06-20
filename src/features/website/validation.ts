@@ -28,9 +28,11 @@ export const sectionContentSchema = z.object({
 })
 export type SectionContent = z.infer<typeof sectionContentSchema>
 
+// Romanian-only product: `ro` is authored; `en` is optional and retained only for legacy/stored
+// content (never displayed while en is inactive — see i18n/config ACTIVE_LOCALES).
 export const localizedContentSchema = z.object({
   ro: sectionContentSchema,
-  en: sectionContentSchema,
+  en: sectionContentSchema.optional(),
 })
 export type LocalizedContent = z.infer<typeof localizedContentSchema>
 
