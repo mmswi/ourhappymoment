@@ -6,6 +6,8 @@ import { magicLinks } from '@/features/accounts/schema/magic-links'
 import { users } from '@/features/accounts/schema/users'
 import { guestGroups } from '@/features/guests/schema/guest-groups'
 import { guests } from '@/features/guests/schema/guests'
+import { campaigns } from '@/features/invitations/schema/campaigns'
+import { reminderRules } from '@/features/invitations/schema/reminder-rules'
 import { menus } from '@/features/menu/schema/menus'
 import { messageTemplates } from '@/features/messaging/schema/message-templates'
 import { messages } from '@/features/messaging/schema/messages'
@@ -28,4 +30,6 @@ export const schema = {
   messages,
   weddingPages,
   weddingPageSections,
+  campaigns,
+  reminderRules,
 }

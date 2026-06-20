@@ -15,5 +15,6 @@
   "rsvp.needAttendee": "Selectează cel puțin un invitat care participă.",
   "rsvp.linkInvalid": "Link invalid sau inexistent.",
   "rsvp.linkExpired": "Linkul a expirat.",
-  "menu.referenced": "Nu poți șterge un meniu ales de invitați. Reasignează-i întâi."
+  "menu.referenced": "Nu poți șterge un meniu ales de invitați. Reasignează-i întâi.",
+  "invitations.offsetXorAbsolute": "Specifică fie zile înainte, fie o dată absolută."
 }

@@ -4,7 +4,7 @@ import { guests } from '@/features/guests/schema/guests'
 import { menuIdsForWedding } from '@/features/menu/server/mutations'
 import { rsvps } from '@/features/rsvp/schema/rsvps'
 import type { SubmitRsvpInput } from '@/features/rsvp/validation'
-import { db, withTransaction } from '@/lib/db/client'
+import { withTransaction } from '@/lib/db/client'
 
 type RecordRsvpInput = SubmitRsvpInput & {
   weddingId: string

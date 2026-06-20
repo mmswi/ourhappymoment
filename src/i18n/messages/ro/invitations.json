@@ -1,0 +1,17 @@
+{
+  "title": "Invitații",
+  "send": "Trimite invitații",
+  "channel": "Canal",
+  "email": "Email",
+  "whatsapp": "WhatsApp",
+  "audience": "Audiență",
+  "audience.all": "Toți",
+  "audience.pending": "Doar în așteptare",
+  "audience.confirmed": "Doar confirmați",
+  "sent": "Trimise: {count}",
+  "reminders": "Remindere automate",
+  "reminderHint": "60/30/14/7 zile înainte de eveniment.",
+  "saveReminders": "Salvează remindere",
+  "delivery": "Stare livrare",
+  "campaigns": "Campanii"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Invitations",
+  "send": "Send invitations",
+  "channel": "Channel",
+  "email": "Email",
+  "whatsapp": "WhatsApp",
+  "audience": "Audience",
+  "audience.all": "Everyone",
+  "audience.pending": "Pending only",
+  "audience.confirmed": "Confirmed only",
+  "sent": "Sent: {count}",
+  "reminders": "Automatic reminders",
+  "reminderHint": "60/30/14/7 days before the event.",
+  "saveReminders": "Save reminders",
+  "delivery": "Delivery status",
+  "campaigns": "Campaigns"
+}

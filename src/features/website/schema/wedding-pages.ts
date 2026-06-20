@@ -1,4 +1,4 @@
-import { index, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
+import { jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 import { weddings } from '@/features/weddings/schema/weddings'
 import { timestamps } from '@/lib/db/columns'
 import { pageTemplateEnum } from '@/lib/db/enums'

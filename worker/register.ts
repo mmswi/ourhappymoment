@@ -7,4 +7,5 @@
 import '@/features/guests/events/guest-changed'
 import '@/features/rsvp/events/rsvp-changed'
 import '@/features/website/events/website-handlers'
+import '@/features/invitations/events/reminder-due'
 import '@/features/messaging/jobs/send-message'
