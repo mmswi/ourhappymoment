@@ -1,5 +1,6 @@
 import { pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 import { users } from '@/features/accounts/schema/users'
+import { organizations } from '@/features/crm/schema/organizations'
 import { timestamps } from '@/lib/db/columns'
 import { localeEnum, weddingStatusEnum } from '@/lib/db/enums'
 
@@ -18,9 +19,10 @@ export const weddings = pgTable(
     createdBy: uuid('created_by')
       .notNull()
       .references(() => users.id),
-    // Pro tier (32): nullable link to an agency. FK (→ organizations.id, onDelete: set null) is
-    // delivered by 32's migration so the core never hard-depends on the pro-tier schema.
-    organizationId: uuid('organization_id'),
+    // Pro tier (32): nullable link to an agency. Access composes via authorize() — no row fan-out.
+    organizationId: uuid('organization_id').references(() => organizations.id, {
+      onDelete: 'set null',
+    }),
     ...timestamps(),
   },
   (t) => [uniqueIndex('weddings_slug_idx').on(t.slug)],

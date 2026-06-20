@@ -1,7 +1,24 @@
 import 'server-only'
-import { type AuthzResult, authorize, type Capability } from '@/lib/auth/rbac'
+import {
+  type AuthorizeOrgResult,
+  type AuthzResult,
+  authorize,
+  authorizeOrg,
+  type Capability,
+} from '@/lib/auth/rbac'
 import { getPrincipal } from '@/lib/auth/session'
 import { unauthorized } from '@/lib/observability/result'
+
+// Org-scoped action wrapper (32): resolve the principal, then authorize against organization
+// membership (returns the org role so callers can enforce owner-only writes).
+export const authorizeOrgMember = async (
+  organizationId: string,
+  capability: Capability,
+): Promise<AuthorizeOrgResult> => {
+  const principal = await getPrincipal()
+  if (principal.type !== 'user') return { ok: false, error: unauthorized() }
+  return authorizeOrg({ principal, organizationId, capability })
+}
 
 // Convenience wrappers for the action pipeline (00 §1.1): resolve the principal server-side, then
 // authorize. Feature code calls these so it can't forget to resolve the principal first.

@@ -1,0 +1,21 @@
+{
+  "title": "Agency (CRM)",
+  "createAgency": "Create agency",
+  "gate": "A professional-planner feature. Create an agency to manage multiple weddings.",
+  "agencyName": "Agency name",
+  "create": "Create",
+  "clients": "Clients",
+  "tasks": "Tasks",
+  "revenue": "Revenue",
+  "addClient": "Add client",
+  "clientName": "Client name",
+  "contractValue": "Contract value",
+  "addTask": "Add task",
+  "taskTitle": "Task title",
+  "complete": "Complete",
+  "done": "Done",
+  "contracted": "Contracted",
+  "collected": "Collected",
+  "outstanding": "Outstanding",
+  "empty": "No clients yet."
+}

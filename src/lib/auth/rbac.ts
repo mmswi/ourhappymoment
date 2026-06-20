@@ -1,6 +1,8 @@
 import 'server-only'
 import { and, eq } from 'drizzle-orm'
+import { organizationMembers } from '@/features/crm/schema/organization-members'
 import { weddingMembers } from '@/features/weddings/schema/wedding-members'
+import { weddings } from '@/features/weddings/schema/weddings'
 import { db } from '@/lib/db/client'
 import { type ActionResult, unauthorized } from '@/lib/observability/result'
 
@@ -73,6 +75,56 @@ const getMemberRole = async (userId: string, weddingId: string): Promise<MemberR
   return rows[0]?.role ?? null
 }
 
+// 32 composition: an org member manages every wedding linked to their org, with no wedding_members
+// row. A wedding with NULL organization_id, or one in another org, joins to nothing → denied.
+const isOrgMemberOfWedding = async (userId: string, weddingId: string): Promise<boolean> => {
+  const rows = await db
+    .select({ id: organizationMembers.id })
+    .from(weddings)
+    .innerJoin(organizationMembers, eq(organizationMembers.organizationId, weddings.organizationId))
+    .where(and(eq(weddings.id, weddingId), eq(organizationMembers.userId, userId)))
+    .limit(1)
+  return rows.length > 0
+}
+
+export type OrgRole = 'owner' | 'member'
+
+const getOrgRole = async (userId: string, organizationId: string): Promise<OrgRole | null> => {
+  const rows = await db
+    .select({ role: organizationMembers.orgRole })
+    .from(organizationMembers)
+    .where(
+      and(
+        eq(organizationMembers.userId, userId),
+        eq(organizationMembers.organizationId, organizationId),
+      ),
+    )
+    .limit(1)
+  return rows[0]?.role ?? null
+}
+
+export type AuthorizeOrgResult =
+  | { ok: true; orgRole: OrgRole }
+  | { ok: false; error: ActionResult<never> }
+
+// Org-level chokepoint (32 crux). crm.* are planner-tier; the actual grant is org membership. The
+// organizationId is resolved from the principal's membership by the caller, never trusted from a URL.
+export const authorizeOrg = async ({
+  principal,
+  organizationId,
+  capability,
+}: {
+  principal: Principal
+  organizationId: string
+  capability: Capability
+}): Promise<AuthorizeOrgResult> => {
+  if (principal.type !== 'user') return { ok: false, error: unauthorized() }
+  if (!ACCESS[capability].planner) return { ok: false, error: unauthorized() }
+  const orgRole = await getOrgRole(principal.userId, organizationId)
+  if (orgRole === null) return { ok: false, error: unauthorized() }
+  return { ok: true, orgRole }
+}
+
 type AuthorizeInput = {
   principal: Principal
   weddingId: string
@@ -99,8 +151,12 @@ export const authorize = async ({
   }
 
   // user: membership for THIS weddingId is the grant. A member of wedding A acting on wedding B
-  // returns null here → denied (the core tenancy guarantee).
-  const role = await getMemberRole(principal.userId, weddingId)
+  // returns null here → denied (the core tenancy guarantee). 32: if no direct membership, an org
+  // member of the wedding's organization manages it as a planner (composition rule).
+  let role = await getMemberRole(principal.userId, weddingId)
+  if (role === null && (await isOrgMemberOfWedding(principal.userId, weddingId))) {
+    role = 'planner'
+  }
   if (role === null) return deny()
   const roleAllowed = role === 'newlywed' ? access.newlywed : access.planner
   return roleAllowed ? allow() : deny()

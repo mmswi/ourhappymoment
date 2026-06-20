@@ -1,0 +1,21 @@
+{
+  "title": "Agenție (CRM)",
+  "createAgency": "Creează agenție",
+  "gate": "Funcție pentru organizatori profesioniști. Creează o agenție pentru a gestiona mai multe nunți.",
+  "agencyName": "Nume agenție",
+  "create": "Creează",
+  "clients": "Clienți",
+  "tasks": "Sarcini",
+  "revenue": "Venituri",
+  "addClient": "Adaugă client",
+  "clientName": "Nume client",
+  "contractValue": "Valoare contract",
+  "addTask": "Adaugă sarcină",
+  "taskTitle": "Titlu sarcină",
+  "complete": "Finalizează",
+  "done": "Gata",
+  "contracted": "Contractat",
+  "collected": "Încasat",
+  "outstanding": "De încasat",
+  "empty": "Niciun client încă."
+}

@@ -11,6 +11,12 @@ import { aiGenerations } from '@/features/ai/schema/ai-generations'
 import { attendancePredictions } from '@/features/ai-prediction/schema/attendance-predictions'
 import { budgetCategories } from '@/features/budget/schema/budget-categories'
 import { budgetItems } from '@/features/budget/schema/budget-items'
+import { crmClients } from '@/features/crm/schema/crm-clients'
+import { crmNotes } from '@/features/crm/schema/crm-notes'
+import { crmTasks } from '@/features/crm/schema/crm-tasks'
+import { orgVendorDirectory } from '@/features/crm/schema/org-vendor-directory'
+import { organizationMembers } from '@/features/crm/schema/organization-members'
+import { organizations } from '@/features/crm/schema/organizations'
 import { galleryExports } from '@/features/gallery/schema/gallery-exports'
 import { gallerySettings } from '@/features/gallery/schema/gallery-settings'
 import { photos } from '@/features/gallery/schema/photos'
@@ -70,4 +76,10 @@ export const schema = {
   reminderRules,
   aiGenerations,
   attendancePredictions,
+  organizations,
+  organizationMembers,
+  crmClients,
+  crmTasks,
+  crmNotes,
+  orgVendorDirectory,
 }
