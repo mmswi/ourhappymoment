@@ -2,11 +2,14 @@ import { notFound } from 'next/navigation'
 import { AppLink } from '@/components/app-link'
 import { Card, CardTitle } from '@/components/card'
 import { getCurrentUser } from '@/features/accounts/server/queries'
+import { PredictionPanel } from '@/features/ai-prediction/components/prediction-panel'
+import { getLatestPrediction } from '@/features/ai-prediction/server/queries'
 import { getDashboard } from '@/features/analytics/server/queries'
 import { getWeddingCurrency, getWeddingForPrincipal } from '@/features/weddings/server/queries'
+import { I18nProvider } from '@/i18n/client'
 import type { Locale } from '@/i18n/config'
 import { formatMoney, formatNumber } from '@/i18n/format'
-import { getRequestLocale, getTranslations } from '@/i18n/server'
+import { getMessagesSlice, getRequestLocale, getTranslations } from '@/i18n/server'
 import { authorizeMember } from '@/lib/auth/access'
 import { requireUser } from '@/lib/auth/require'
 import { getPrincipal } from '@/lib/auth/session'
@@ -27,7 +30,11 @@ const VendorsPage = async ({ params }: PageProps) => {
   const locale = (await getRequestLocale({ userLocale: user?.locale })) as Locale
   const t = await getTranslations(['analytics'], locale)
   const currency = (await getWeddingCurrency(weddingId)) ?? 'RON'
-  const kpis = await getDashboard(weddingId, currency)
+  const [kpis, prediction] = await Promise.all([
+    getDashboard(weddingId, currency),
+    getLatestPrediction(weddingId),
+  ])
+  const predictionSlice = getMessagesSlice(['prediction', 'common', 'errors'], locale)
 
   const pct = (n: number) => `${formatNumber(Math.round(n * 100), locale)}%`
   const money = (m: number) => formatMoney({ amountMinor: m, currency, locale })
@@ -59,6 +66,10 @@ const VendorsPage = async ({ params }: PageProps) => {
           </Card>
         ))}
       </section>
+
+      <I18nProvider {...predictionSlice}>
+        <PredictionPanel weddingId={weddingId} prediction={prediction} locale={locale} />
+      </I18nProvider>
 
       {kpis.mealCounts.length > 0 ? (
         <Card>

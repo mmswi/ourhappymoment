@@ -10,6 +10,7 @@ import galleryEn from '@/i18n/messages/en/gallery.json'
 import guestsEn from '@/i18n/messages/en/guests.json'
 import invitationsEn from '@/i18n/messages/en/invitations.json'
 import menuEn from '@/i18n/messages/en/menu.json'
+import predictionEn from '@/i18n/messages/en/prediction.json'
 import registryEn from '@/i18n/messages/en/registry.json'
 import rsvpEn from '@/i18n/messages/en/rsvp.json'
 import saveTheDateEn from '@/i18n/messages/en/save-the-date.json'
@@ -29,6 +30,7 @@ import galleryRo from '@/i18n/messages/ro/gallery.json'
 import guestsRo from '@/i18n/messages/ro/guests.json'
 import invitationsRo from '@/i18n/messages/ro/invitations.json'
 import menuRo from '@/i18n/messages/ro/menu.json'
+import predictionRo from '@/i18n/messages/ro/prediction.json'
 import registryRo from '@/i18n/messages/ro/registry.json'
 import rsvpRo from '@/i18n/messages/ro/rsvp.json'
 import saveTheDateRo from '@/i18n/messages/ro/save-the-date.json'
@@ -60,6 +62,7 @@ export type Namespace =
   | 'venues'
   | 'analytics'
   | 'ai'
+  | 'prediction'
 
 type Catalog = Record<string, string>
 
@@ -83,6 +86,7 @@ const RO: Record<Namespace, Catalog> = {
   venues: venuesRo,
   analytics: analyticsRo,
   ai: aiRo,
+  prediction: predictionRo,
 }
 const EN: Record<Namespace, Catalog> = {
   common: commonEn,
@@ -104,6 +108,7 @@ const EN: Record<Namespace, Catalog> = {
   venues: venuesEn,
   analytics: analyticsEn,
   ai: aiEn,
+  prediction: predictionEn,
 }
 
 export const CATALOGS: Record<'ro' | 'en', Record<Namespace, Catalog>> = { ro: RO, en: EN }

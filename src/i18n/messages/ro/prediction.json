@@ -1,0 +1,14 @@
+{
+  "title": "Predicție prezență (estimare)",
+  "disclaimer": "Estimare, nu numărul confirmat. Se actualizează pe măsură ce sosesc confirmările.",
+  "refresh": "Recalculează",
+  "expected": "Prezență estimată",
+  "point": "estimare",
+  "noShow": "Probabilitate neprezentare",
+  "confidence": "Încredere",
+  "confidence.low": "Scăzută",
+  "confidence.medium": "Medie",
+  "confidence.high": "Ridicată",
+  "asOf": "La data de",
+  "none": "Nicio predicție încă. Apasă Recalculează."
+}

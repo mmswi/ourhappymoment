@@ -6,6 +6,7 @@
 //   import '@/features/rsvp/events/rsvp-submitted'
 import '@/features/ai/events/ai-handlers'
 import '@/features/ai/jobs/generate'
+import '@/features/ai-prediction/events/prediction-handlers'
 import '@/features/budget/events/budget-handlers'
 import '@/features/gallery/events/gallery-handlers'
 import '@/features/registry/events/registry-handlers'

@@ -8,6 +8,7 @@ import { rooms } from '@/features/accommodation/schema/rooms'
 import { magicLinks } from '@/features/accounts/schema/magic-links'
 import { users } from '@/features/accounts/schema/users'
 import { aiGenerations } from '@/features/ai/schema/ai-generations'
+import { attendancePredictions } from '@/features/ai-prediction/schema/attendance-predictions'
 import { budgetCategories } from '@/features/budget/schema/budget-categories'
 import { budgetItems } from '@/features/budget/schema/budget-items'
 import { galleryExports } from '@/features/gallery/schema/gallery-exports'
@@ -68,4 +69,5 @@ export const schema = {
   campaigns,
   reminderRules,
   aiGenerations,
+  attendancePredictions,
 }

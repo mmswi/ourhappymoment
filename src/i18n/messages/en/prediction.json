@@ -1,0 +1,14 @@
+{
+  "title": "Attendance prediction (estimate)",
+  "disclaimer": "An estimate, not the confirmed count. Refreshes as RSVPs arrive.",
+  "refresh": "Recompute",
+  "expected": "Expected attendance",
+  "point": "point",
+  "noShow": "No-show probability",
+  "confidence": "Confidence",
+  "confidence.low": "Low",
+  "confidence.medium": "Medium",
+  "confidence.high": "High",
+  "asOf": "As of",
+  "none": "No prediction yet. Click Recompute."
+}
