@@ -1,0 +1,15 @@
+{
+  "title": "Gallery",
+  "mode": "Moderation",
+  "auto": "Auto-approve",
+  "manual": "Manual approval",
+  "pending": "Pending",
+  "approved": "Approved",
+  "approve": "Approve",
+  "reject": "Reject",
+  "empty": "No photos yet.",
+  "requestExport": "Download all (ZIP)",
+  "exportRequested": "Export requested — you'll get the link when it's ready.",
+  "feedEmpty": "No photos yet.",
+  "uploadNote": "Photo upload requires storage (R2) to be configured."
+}

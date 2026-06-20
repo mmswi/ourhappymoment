@@ -9,6 +9,9 @@ import { magicLinks } from '@/features/accounts/schema/magic-links'
 import { users } from '@/features/accounts/schema/users'
 import { budgetCategories } from '@/features/budget/schema/budget-categories'
 import { budgetItems } from '@/features/budget/schema/budget-items'
+import { galleryExports } from '@/features/gallery/schema/gallery-exports'
+import { gallerySettings } from '@/features/gallery/schema/gallery-settings'
+import { photos } from '@/features/gallery/schema/photos'
 import { guestGroups } from '@/features/guests/schema/guest-groups'
 import { guests } from '@/features/guests/schema/guests'
 import { campaigns } from '@/features/invitations/schema/campaigns'
@@ -45,6 +48,9 @@ export const schema = {
   timelineEvents,
   budgetCategories,
   budgetItems,
+  photos,
+  gallerySettings,
+  galleryExports,
   menus,
   messageTemplates,
   messages,

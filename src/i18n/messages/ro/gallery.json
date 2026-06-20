@@ -1,0 +1,15 @@
+{
+  "title": "Galerie",
+  "mode": "Moderare",
+  "auto": "Aprobare automată",
+  "manual": "Aprobare manuală",
+  "pending": "În așteptare",
+  "approved": "Aprobate",
+  "approve": "Aprobă",
+  "reject": "Respinge",
+  "empty": "Nicio fotografie încă.",
+  "requestExport": "Descarcă toate (ZIP)",
+  "exportRequested": "Export cerut — vei primi linkul când e gata.",
+  "feedEmpty": "Încă nu sunt fotografii.",
+  "uploadNote": "Încărcarea de fotografii necesită configurarea stocării (R2)."
+}

@@ -78,6 +78,13 @@
       "when": 1781942738559,
       "tag": "0010_petite_quicksilver",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1781943044155,
+      "tag": "0011_smart_overlord",
+      "breakpoints": true
     }
   ]
 }
