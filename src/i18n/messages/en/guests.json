@@ -1,0 +1,19 @@
+{
+  "title": "Guests",
+  "addGroup": "Add family/group",
+  "groupLabel": "Family/group name",
+  "addGuest": "Add guest",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "phone": "Phone",
+  "email": "Email",
+  "ageBand": "Category",
+  "adult": "Adult",
+  "child": "Child",
+  "delete": "Delete",
+  "empty": "No guests yet. Add the first family.",
+  "invitationCode": "Invitation code",
+  "attending": "Confirmed",
+  "pending": "Pending",
+  "count": "{count, plural, =0 {No guests} one {# guest} other {# guests}}"
+}

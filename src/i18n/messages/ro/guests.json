@@ -1,0 +1,19 @@
+{
+  "title": "Invitați",
+  "addGroup": "Adaugă familie/grup",
+  "groupLabel": "Nume familie/grup",
+  "addGuest": "Adaugă invitat",
+  "firstName": "Prenume",
+  "lastName": "Nume",
+  "phone": "Telefon",
+  "email": "Email",
+  "ageBand": "Categorie",
+  "adult": "Adult",
+  "child": "Copil",
+  "delete": "Șterge",
+  "empty": "Niciun invitat încă. Adaugă prima familie.",
+  "invitationCode": "Cod invitație",
+  "attending": "Confirmat",
+  "pending": "În așteptare",
+  "count": "{count, plural, =0 {Niciun invitat} one {# invitat} few {# invitați} other {# de invitați}}"
+}

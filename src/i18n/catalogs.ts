@@ -2,18 +2,30 @@ import type { Locale } from '@/i18n/config'
 import accountsEn from '@/i18n/messages/en/accounts.json'
 import commonEn from '@/i18n/messages/en/common.json'
 import errorsEn from '@/i18n/messages/en/errors.json'
+import guestsEn from '@/i18n/messages/en/guests.json'
 import accountsRo from '@/i18n/messages/ro/accounts.json'
 import commonRo from '@/i18n/messages/ro/common.json'
 import errorsRo from '@/i18n/messages/ro/errors.json'
+import guestsRo from '@/i18n/messages/ro/guests.json'
 
 // Catalog composition (like lib/db/schema — not a barrel). Add one import + entry per namespace as
 // features land. Held server-side; client islands receive only the slice they need (see client.ts).
-export type Namespace = 'common' | 'errors' | 'accounts'
+export type Namespace = 'common' | 'errors' | 'accounts' | 'guests'
 
 type Catalog = Record<string, string>
 
-const RO: Record<Namespace, Catalog> = { common: commonRo, errors: errorsRo, accounts: accountsRo }
-const EN: Record<Namespace, Catalog> = { common: commonEn, errors: errorsEn, accounts: accountsEn }
+const RO: Record<Namespace, Catalog> = {
+  common: commonRo,
+  errors: errorsRo,
+  accounts: accountsRo,
+  guests: guestsRo,
+}
+const EN: Record<Namespace, Catalog> = {
+  common: commonEn,
+  errors: errorsEn,
+  accounts: accountsEn,
+  guests: guestsEn,
+}
 
 export const CATALOGS: Record<'ro' | 'en', Record<Namespace, Catalog>> = { ro: RO, en: EN }
 
