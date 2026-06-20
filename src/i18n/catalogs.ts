@@ -5,16 +5,18 @@ import errorsEn from '@/i18n/messages/en/errors.json'
 import guestsEn from '@/i18n/messages/en/guests.json'
 import menuEn from '@/i18n/messages/en/menu.json'
 import rsvpEn from '@/i18n/messages/en/rsvp.json'
+import websiteEn from '@/i18n/messages/en/website.json'
 import accountsRo from '@/i18n/messages/ro/accounts.json'
 import commonRo from '@/i18n/messages/ro/common.json'
 import errorsRo from '@/i18n/messages/ro/errors.json'
 import guestsRo from '@/i18n/messages/ro/guests.json'
 import menuRo from '@/i18n/messages/ro/menu.json'
 import rsvpRo from '@/i18n/messages/ro/rsvp.json'
+import websiteRo from '@/i18n/messages/ro/website.json'
 
 // Catalog composition (like lib/db/schema — not a barrel). Add one import + entry per namespace as
 // features land. Held server-side; client islands receive only the slice they need (see client.ts).
-export type Namespace = 'common' | 'errors' | 'accounts' | 'guests' | 'rsvp' | 'menu'
+export type Namespace = 'common' | 'errors' | 'accounts' | 'guests' | 'rsvp' | 'menu' | 'website'
 
 type Catalog = Record<string, string>
 
@@ -25,6 +27,7 @@ const RO: Record<Namespace, Catalog> = {
   guests: guestsRo,
   rsvp: rsvpRo,
   menu: menuRo,
+  website: websiteRo,
 }
 const EN: Record<Namespace, Catalog> = {
   common: commonEn,
@@ -33,6 +36,7 @@ const EN: Record<Namespace, Catalog> = {
   guests: guestsEn,
   rsvp: rsvpEn,
   menu: menuEn,
+  website: websiteEn,
 }
 
 export const CATALOGS: Record<'ro' | 'en', Record<Namespace, Catalog>> = { ro: RO, en: EN }

@@ -10,6 +10,8 @@ import { menus } from '@/features/menu/schema/menus'
 import { messageTemplates } from '@/features/messaging/schema/message-templates'
 import { messages } from '@/features/messaging/schema/messages'
 import { rsvps } from '@/features/rsvp/schema/rsvps'
+import { weddingPageSections } from '@/features/website/schema/wedding-page-sections'
+import { weddingPages } from '@/features/website/schema/wedding-pages'
 import { weddingMembers } from '@/features/weddings/schema/wedding-members'
 import { weddings } from '@/features/weddings/schema/weddings'
 
@@ -24,4 +26,6 @@ export const schema = {
   menus,
   messageTemplates,
   messages,
+  weddingPages,
+  weddingPageSections,
 }

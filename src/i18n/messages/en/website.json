@@ -1,0 +1,22 @@
+{
+  "editor.title": "Wedding site",
+  "editor.publish": "Publish",
+  "editor.published": "Published",
+  "editor.visible": "Visible",
+  "editor.save": "Save section",
+  "editor.headline": "Headline",
+  "editor.body": "Body",
+  "public.accept": "I'll attend",
+  "public.decline": "I can't attend",
+  "public.daysLeft": "{count, plural, =0 {It's today!} one {# day to go} other {# days to go}}",
+  "section.hero": "Hero",
+  "section.story": "Our story",
+  "section.event_details": "Event details",
+  "section.dress_code": "Dress code",
+  "section.faq": "FAQ",
+  "section.contact": "Contact",
+  "section.countdown": "Countdown",
+  "section.schedule": "Schedule",
+  "section.gifts": "Gifts",
+  "section.accommodation": "Accommodation"
+}

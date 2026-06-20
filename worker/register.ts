@@ -6,4 +6,5 @@
 //   import '@/features/rsvp/events/rsvp-submitted'
 import '@/features/guests/events/guest-changed'
 import '@/features/rsvp/events/rsvp-changed'
+import '@/features/website/events/website-handlers'
 import '@/features/messaging/jobs/send-message'

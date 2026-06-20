@@ -29,6 +29,13 @@
       "when": 1781940191584,
       "tag": "0003_deep_golden_guardian",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1781940573648,
+      "tag": "0004_lyrical_electro",
+      "breakpoints": true
     }
   ]
 }

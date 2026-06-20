@@ -1,0 +1,22 @@
+{
+  "editor.title": "Site nuntă",
+  "editor.publish": "Publică",
+  "editor.published": "Publicat",
+  "editor.visible": "Vizibil",
+  "editor.save": "Salvează secțiunea",
+  "editor.headline": "Titlu",
+  "editor.body": "Text",
+  "public.accept": "Particip",
+  "public.decline": "Nu particip",
+  "public.daysLeft": "{count, plural, =0 {Astăzi e ziua!} one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}",
+  "section.hero": "Hero",
+  "section.story": "Povestea noastră",
+  "section.event_details": "Detalii eveniment",
+  "section.dress_code": "Cod vestimentar",
+  "section.faq": "Întrebări frecvente",
+  "section.contact": "Contact",
+  "section.countdown": "Numărătoare inversă",
+  "section.schedule": "Program",
+  "section.gifts": "Cadouri",
+  "section.accommodation": "Cazare"
+}
