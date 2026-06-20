@@ -9,5 +9,7 @@
   "validation.too_small": "Value is too small.",
   "validation.too_big": "Value is too large.",
   "validation.invalid_value": "Unsupported value.",
-  "validation.custom": "Invalid value."
+  "validation.custom": "Invalid value.",
+  "auth.emailTaken": "An account with this email already exists.",
+  "auth.invalidCredentials": "Incorrect email or password."
 }
