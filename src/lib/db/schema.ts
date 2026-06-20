@@ -7,6 +7,8 @@ import { roomAssignments } from '@/features/accommodation/schema/room-assignment
 import { rooms } from '@/features/accommodation/schema/rooms'
 import { magicLinks } from '@/features/accounts/schema/magic-links'
 import { users } from '@/features/accounts/schema/users'
+import { budgetCategories } from '@/features/budget/schema/budget-categories'
+import { budgetItems } from '@/features/budget/schema/budget-items'
 import { guestGroups } from '@/features/guests/schema/guest-groups'
 import { guests } from '@/features/guests/schema/guests'
 import { campaigns } from '@/features/invitations/schema/campaigns'
@@ -41,6 +43,8 @@ export const schema = {
   rooms,
   roomAssignments,
   timelineEvents,
+  budgetCategories,
+  budgetItems,
   menus,
   messageTemplates,
   messages,
