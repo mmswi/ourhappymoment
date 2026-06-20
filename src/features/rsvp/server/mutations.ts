@@ -1,6 +1,7 @@
 import 'server-only'
 import { and, eq } from 'drizzle-orm'
 import { guests } from '@/features/guests/schema/guests'
+import { menuIdsForWedding } from '@/features/menu/server/mutations'
 import { rsvps } from '@/features/rsvp/schema/rsvps'
 import type { SubmitRsvpInput } from '@/features/rsvp/validation'
 import { db, withTransaction } from '@/lib/db/client'
@@ -27,6 +28,8 @@ export const recordRsvp = async (input: RecordRsvpInput): Promise<RecordRsvpResu
         and(eq(guests.guestGroupId, input.guestGroupId), eq(guests.weddingId, input.weddingId)),
       )
     const allowedGuestIds = new Set(groupGuests.map((g) => g.id))
+    // A chosen menuId MUST belong to this wedding (ids are attacker-controlled — tenancy guard).
+    const validMenuIds = await menuIdsForWedding(input.weddingId)
 
     const existing = await tx
       .select({ id: rsvps.id, respondedAt: rsvps.respondedAt })
@@ -69,7 +72,8 @@ export const recordRsvp = async (input: RecordRsvpInput): Promise<RecordRsvpResu
           .set({
             isAttending: response.isAttending,
             ageBand: response.ageBand,
-            menuId: response.menuId, // TODO(17): validate menuId belongs to this wedding's menus
+            // Drop a menuId that isn't this wedding's (never persist a cross-tenant reference).
+            menuId: response.menuId && validMenuIds.has(response.menuId) ? response.menuId : null,
             dietary: response.dietary,
             updatedAt: now,
           })

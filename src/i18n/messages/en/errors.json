@@ -14,5 +14,6 @@
   "auth.invalidCredentials": "Incorrect email or password.",
   "rsvp.needAttendee": "Select at least one attending guest.",
   "rsvp.linkInvalid": "Invalid or unknown link.",
-  "rsvp.linkExpired": "This link has expired."
+  "rsvp.linkExpired": "This link has expired.",
+  "menu.referenced": "Can't delete a menu chosen by guests. Reassign them first."
 }

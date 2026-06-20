@@ -11,9 +11,10 @@ import { submitRsvpAction } from '@/features/rsvp/server/actions'
 import type { RsvpForGroup } from '@/features/rsvp/server/queries'
 import { useTranslations } from '@/i18n/client'
 
-type PersonState = { isAttending: boolean; ageBand: 'adult' | 'child'; dietary: string }
+export type MenuOption = { id: string; name: string }
+type PersonState = { isAttending: boolean; menuId: string | null; dietary: string }
 
-export const RsvpForm = ({ initial }: { initial: RsvpForGroup }) => {
+export const RsvpForm = ({ initial, menus }: { initial: RsvpForGroup; menus: MenuOption[] }) => {
   const t = useTranslations()
   const router = useRouter()
   const [pending, startTransition] = useTransition()
@@ -24,7 +25,7 @@ export const RsvpForm = ({ initial }: { initial: RsvpForGroup }) => {
     Object.fromEntries(
       initial.guests.map((g) => [
         g.id,
-        { isAttending: g.isAttending ?? true, ageBand: g.ageBand, dietary: g.dietary ?? '' },
+        { isAttending: g.isAttending ?? true, menuId: g.menuId, dietary: g.dietary ?? '' },
       ]),
     ),
   )
@@ -48,8 +49,8 @@ export const RsvpForm = ({ initial }: { initial: RsvpForGroup }) => {
             ? initial.guests.map((g) => ({
                 guestId: g.id,
                 isAttending: people[g.id]?.isAttending ?? false,
-                ageBand: people[g.id]?.ageBand ?? 'adult',
-                menuId: null,
+                ageBand: g.ageBand, // couple-managed; carried through, not guest-edited
+                menuId: people[g.id]?.menuId ?? null,
                 dietary: people[g.id]?.dietary || undefined,
               }))
             : undefined,
@@ -89,20 +90,24 @@ export const RsvpForm = ({ initial }: { initial: RsvpForGroup }) => {
             />
             {t('rsvp.attending')}
           </label>
-          <Field id={`age-${guest.id}`} label={t('rsvp.menu')}>
-            {(aria) => (
-              <Select
-                value={people[guest.id]?.ageBand ?? 'adult'}
-                onChange={(e) =>
-                  setPerson(guest.id, { ageBand: e.target.value as 'adult' | 'child' })
-                }
-                {...aria}
-              >
-                <option value="adult">Adult</option>
-                <option value="child">Copil</option>
-              </Select>
-            )}
-          </Field>
+          {menus.length > 0 ? (
+            <Field id={`menu-${guest.id}`} label={t('rsvp.menu')}>
+              {(aria) => (
+                <Select
+                  value={people[guest.id]?.menuId ?? ''}
+                  onChange={(e) => setPerson(guest.id, { menuId: e.target.value || null })}
+                  {...aria}
+                >
+                  <option value="">{t('menu.none')}</option>
+                  {menus.map((menu) => (
+                    <option key={menu.id} value={menu.id}>
+                      {menu.name}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
+          ) : null}
           <Field id={`diet-${guest.id}`} label={t('rsvp.dietary')}>
             {(aria) => (
               <Input

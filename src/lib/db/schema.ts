@@ -6,6 +6,7 @@ import { magicLinks } from '@/features/accounts/schema/magic-links'
 import { users } from '@/features/accounts/schema/users'
 import { guestGroups } from '@/features/guests/schema/guest-groups'
 import { guests } from '@/features/guests/schema/guests'
+import { menus } from '@/features/menu/schema/menus'
 import { messageTemplates } from '@/features/messaging/schema/message-templates'
 import { messages } from '@/features/messaging/schema/messages'
 import { rsvps } from '@/features/rsvp/schema/rsvps'
@@ -20,6 +21,7 @@ export const schema = {
   guestGroups,
   guests,
   rsvps,
+  menus,
   messageTemplates,
   messages,
 }

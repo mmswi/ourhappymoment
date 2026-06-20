@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { Card, CardTitle } from '@/components/card'
+import { listMenus } from '@/features/menu/server/queries'
 import { RsvpForm } from '@/features/rsvp/components/rsvp-form'
 import { getRsvpForGroup } from '@/features/rsvp/server/queries'
 import { getWeddingBasicsById } from '@/features/weddings/server/queries'
@@ -32,8 +33,12 @@ const PublicRsvpPage = async ({ params }: PageProps) => {
 
   const locale = await getRequestLocale({ weddingLocale: basics.defaultLocale })
   const t = await getTranslations(['rsvp'], locale)
-  const initial = await getRsvpForGroup(principal.weddingId, principal.guestGroupId)
-  const slice = getMessagesSlice(['rsvp', 'common', 'errors'], locale)
+  const [initial, activeMenus] = await Promise.all([
+    getRsvpForGroup(principal.weddingId, principal.guestGroupId),
+    listMenus(principal.weddingId, true),
+  ])
+  const menuOptions = activeMenus.map((m) => ({ id: m.id, name: m.name }))
+  const slice = getMessagesSlice(['rsvp', 'menu', 'common', 'errors'], locale)
 
   return (
     <main className="mx-auto flex min-h-screen max-w-lg flex-col gap-lg p-lg">
@@ -42,7 +47,7 @@ const PublicRsvpPage = async ({ params }: PageProps) => {
         <h1 className="text-lg text-muted">{t('rsvp.guestTitle')}</h1>
       </header>
       <I18nProvider {...slice}>
-        <RsvpForm initial={initial} />
+        <RsvpForm initial={initial} menus={menuOptions} />
       </I18nProvider>
     </main>
   )

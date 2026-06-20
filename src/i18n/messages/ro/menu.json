@@ -1,0 +1,21 @@
+{
+  "title": "Meniuri",
+  "addMenu": "Adaugă meniu",
+  "name": "Nume",
+  "kind": "Tip",
+  "description": "Descriere",
+  "active": "Activ",
+  "delete": "Șterge",
+  "summary": "Sumar mese",
+  "unassigned": "Nealocat",
+  "totalAttending": "Total participanți",
+  "dietaryNotes": "Restricții alimentare",
+  "empty": "Niciun meniu încă.",
+  "choose": "Alege meniul",
+  "none": "Fără preferință",
+  "kind.standard": "Standard",
+  "kind.vegetarian": "Vegetarian",
+  "kind.vegan": "Vegan",
+  "kind.child": "Meniu copil",
+  "kind.custom": "Personalizat"
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Menus",
+  "addMenu": "Add menu",
+  "name": "Name",
+  "kind": "Kind",
+  "description": "Description",
+  "active": "Active",
+  "delete": "Delete",
+  "summary": "Meal summary",
+  "unassigned": "Unassigned",
+  "totalAttending": "Total attending",
+  "dietaryNotes": "Dietary notes",
+  "empty": "No menus yet.",
+  "choose": "Choose menu",
+  "none": "No preference",
+  "kind.standard": "Standard",
+  "kind.vegetarian": "Vegetarian",
+  "kind.vegan": "Vegan",
+  "kind.child": "Child menu",
+  "kind.custom": "Custom"
+}
