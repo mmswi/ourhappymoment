@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { AppLink } from '@/components/app-link'
 import { getCurrentUser } from '@/features/accounts/server/queries'
 import { InvitationsManager } from '@/features/invitations/components/invitations-manager'
+import { SendSaveTheDate } from '@/features/save-the-date/components/send-save-the-date'
 import { getWeddingForPrincipal } from '@/features/weddings/server/queries'
 import { I18nProvider } from '@/i18n/client'
 import { getMessagesSlice, getRequestLocale, getTranslations } from '@/i18n/server'
@@ -24,7 +25,7 @@ const InvitationsPage = async ({ params }: PageProps) => {
   const user = principal.type === 'user' ? await getCurrentUser(principal.userId) : null
   const locale = await getRequestLocale({ userLocale: user?.locale })
   const t = await getTranslations(['invitations'], locale)
-  const slice = getMessagesSlice(['invitations', 'common', 'errors'], locale)
+  const slice = getMessagesSlice(['invitations', 'saveTheDate', 'common', 'errors'], locale)
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-lg p-lg">
@@ -33,6 +34,7 @@ const InvitationsPage = async ({ params }: PageProps) => {
         <h1 className="mt-sm font-display text-2xl font-semibold">{t('invitations.title')}</h1>
       </header>
       <I18nProvider {...slice}>
+        <SendSaveTheDate weddingId={weddingId} />
         <InvitationsManager weddingId={weddingId} />
       </I18nProvider>
     </main>

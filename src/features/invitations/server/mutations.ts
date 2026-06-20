@@ -63,7 +63,19 @@ export const seedGlobalInvitationTemplates = async (): Promise<void> => {
     ro: 'Salut {{firstName}}, te rugăm să confirmi prezența: {{magicLink}}',
     en: 'Hi {{firstName}}, please confirm your attendance: {{magicLink}}',
   }
+  const saveTheDate = {
+    ro: 'Salut {{firstName}}! {{coupleNames}} se căsătoresc. Rezervă data: {{magicLink}}',
+    en: 'Hi {{firstName}}! {{coupleNames}} are getting married. Save the date: {{magicLink}}',
+  }
   for (const locale of ['ro', 'en'] as const) {
+    await upsertTemplate({
+      weddingId: null,
+      key: 'save_the_date',
+      locale,
+      channel: 'email',
+      subject: locale === 'ro' ? 'Save the date' : 'Save the date',
+      body: saveTheDate[locale],
+    })
     await upsertTemplate({
       weddingId: null,
       key: 'invitation',
