@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LiveRegionProvider } from '@/components/live-region'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -17,7 +18,9 @@ const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE ?? 'ro'
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html lang={defaultLocale}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-body antialiased">
+        <LiveRegionProvider>{children}</LiveRegionProvider>
+      </body>
     </html>
   )
 }
