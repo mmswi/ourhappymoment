@@ -1,0 +1,19 @@
+{
+  "app.name": "ourhappymoment",
+  "app.tagline": "Sistemul de operare pentru nunți",
+  "action.save": "Salvează",
+  "action.cancel": "Anulează",
+  "action.submit": "Trimite",
+  "action.delete": "Șterge",
+  "action.edit": "Editează",
+  "action.create": "Creează",
+  "action.back": "Înapoi",
+  "nav.dashboard": "Panou",
+  "nav.weddings": "Nunți",
+  "nav.guests": "Invitați",
+  "nav.rsvp": "Confirmări",
+  "nav.logout": "Deconectare",
+  "state.loading": "Se încarcă…",
+  "state.empty": "Nimic de afișat încă",
+  "state.error": "Ceva nu a mers bine"
+}

@@ -1,0 +1,13 @@
+{
+  "common.invalidInput": "Invalid input. Please check and try again.",
+  "common.unauthorized": "You don't have permission to do that.",
+  "common.notFound": "Not found.",
+  "common.rateLimited": "Too many attempts. Please try again later.",
+  "common.unexpected": "Something unexpected happened. Please try again.",
+  "validation.invalid_type": "Invalid value.",
+  "validation.invalid_format": "Invalid format.",
+  "validation.too_small": "Value is too small.",
+  "validation.too_big": "Value is too large.",
+  "validation.invalid_value": "Unsupported value.",
+  "validation.custom": "Invalid value."
+}

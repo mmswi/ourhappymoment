@@ -1,0 +1,30 @@
+import type { Locale } from '@/i18n/config'
+import commonEn from '@/i18n/messages/en/common.json'
+import errorsEn from '@/i18n/messages/en/errors.json'
+import commonRo from '@/i18n/messages/ro/common.json'
+import errorsRo from '@/i18n/messages/ro/errors.json'
+
+// Catalog composition (like lib/db/schema — not a barrel). Add one import + entry per namespace as
+// features land. Held server-side; client islands receive only the slice they need (see client.ts).
+export type Namespace = 'common' | 'errors'
+
+type Catalog = Record<string, string>
+
+const RO: Record<Namespace, Catalog> = { common: commonRo, errors: errorsRo }
+const EN: Record<Namespace, Catalog> = { common: commonEn, errors: errorsEn }
+
+export const CATALOGS: Record<'ro' | 'en', Record<Namespace, Catalog>> = { ro: RO, en: EN }
+
+// Build a flat full-key map for the requested namespaces, ro as the fallback for any missing key.
+export const buildMessages = (namespaces: Namespace[], locale: Locale): Record<string, string> => {
+  const base = locale === 'en' ? EN : RO
+  const messages: Record<string, string> = {}
+  for (const ns of namespaces) {
+    const fallback = RO[ns]
+    const active = base[ns]
+    for (const [key, value] of Object.entries(fallback)) {
+      messages[`${ns}.${key}`] = active[key] ?? value
+    }
+  }
+  return messages
+}

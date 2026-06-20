@@ -1,0 +1,19 @@
+{
+  "app.name": "ourhappymoment",
+  "app.tagline": "The wedding operating system",
+  "action.save": "Save",
+  "action.cancel": "Cancel",
+  "action.submit": "Submit",
+  "action.delete": "Delete",
+  "action.edit": "Edit",
+  "action.create": "Create",
+  "action.back": "Back",
+  "nav.dashboard": "Dashboard",
+  "nav.weddings": "Weddings",
+  "nav.guests": "Guests",
+  "nav.rsvp": "RSVPs",
+  "nav.logout": "Log out",
+  "state.loading": "Loading…",
+  "state.empty": "Nothing here yet",
+  "state.error": "Something went wrong"
+}

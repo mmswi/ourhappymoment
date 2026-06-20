@@ -1,0 +1,13 @@
+{
+  "common.invalidInput": "Date invalide. Verifică și încearcă din nou.",
+  "common.unauthorized": "Nu ai permisiunea necesară.",
+  "common.notFound": "Nu a fost găsit.",
+  "common.rateLimited": "Prea multe încercări. Încearcă din nou mai târziu.",
+  "common.unexpected": "A apărut o eroare neașteptată. Încearcă din nou.",
+  "validation.invalid_type": "Valoare invalidă.",
+  "validation.invalid_format": "Format invalid.",
+  "validation.too_small": "Valoare prea mică.",
+  "validation.too_big": "Valoare prea mare.",
+  "validation.invalid_value": "Valoare neacceptată.",
+  "validation.custom": "Valoare invalidă."
+}
