@@ -20,5 +20,8 @@
   "tables.overCapacity": "This table is full.",
   "accommodation.overCapacity": "Over capacity.",
   "timeline.anchor": "Set either a date-time or a time of day (not both).",
-  "registry.targetRequired": "To create a fund, set a positive target."
+  "registry.targetRequired": "To create a fund, set a positive target.",
+  "ai.refused": "Generation was refused.",
+  "ai.empty": "Generation produced no text.",
+  "ai.providerError": "The AI service is unavailable."
 }

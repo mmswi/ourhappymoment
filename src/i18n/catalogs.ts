@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n/config'
 import accommodationEn from '@/i18n/messages/en/accommodation.json'
 import accountsEn from '@/i18n/messages/en/accounts.json'
+import aiEn from '@/i18n/messages/en/ai.json'
 import analyticsEn from '@/i18n/messages/en/analytics.json'
 import budgetEn from '@/i18n/messages/en/budget.json'
 import commonEn from '@/i18n/messages/en/common.json'
@@ -19,6 +20,7 @@ import venuesEn from '@/i18n/messages/en/venues.json'
 import websiteEn from '@/i18n/messages/en/website.json'
 import accommodationRo from '@/i18n/messages/ro/accommodation.json'
 import accountsRo from '@/i18n/messages/ro/accounts.json'
+import aiRo from '@/i18n/messages/ro/ai.json'
 import analyticsRo from '@/i18n/messages/ro/analytics.json'
 import budgetRo from '@/i18n/messages/ro/budget.json'
 import commonRo from '@/i18n/messages/ro/common.json'
@@ -57,6 +59,7 @@ export type Namespace =
   | 'registry'
   | 'venues'
   | 'analytics'
+  | 'ai'
 
 type Catalog = Record<string, string>
 
@@ -79,6 +82,7 @@ const RO: Record<Namespace, Catalog> = {
   registry: registryRo,
   venues: venuesRo,
   analytics: analyticsRo,
+  ai: aiRo,
 }
 const EN: Record<Namespace, Catalog> = {
   common: commonEn,
@@ -99,6 +103,7 @@ const EN: Record<Namespace, Catalog> = {
   registry: registryEn,
   venues: venuesEn,
   analytics: analyticsEn,
+  ai: aiEn,
 }
 
 export const CATALOGS: Record<'ro' | 'en', Record<Namespace, Catalog>> = { ro: RO, en: EN }
