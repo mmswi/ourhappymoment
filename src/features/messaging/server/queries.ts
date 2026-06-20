@@ -66,6 +66,14 @@ export const getTemplate = async ({
   return globalBaseLocale[0] ?? null
 }
 
+export const countSentMessages = async (weddingId: string): Promise<number> => {
+  const rows = await db
+    .select({ status: messages.status })
+    .from(messages)
+    .where(eq(messages.weddingId, weddingId))
+  return rows.filter((r) => r.status === 'sent' || r.status === 'delivered').length
+}
+
 export const listMessages = async (weddingId: string, campaignId?: string) => {
   const condition = campaignId
     ? and(eq(messages.weddingId, weddingId), eq(messages.campaignId, campaignId))

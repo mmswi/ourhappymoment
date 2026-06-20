@@ -1,0 +1,17 @@
+{
+  "title": "Analytics",
+  "invited": "Invited",
+  "confirmed": "Confirmed",
+  "declined": "Declined",
+  "pending": "Pending",
+  "attendanceRate": "Attendance rate",
+  "responseRate": "Response rate",
+  "invitationsSent": "Invitations sent",
+  "vendorRemaining": "Vendor balance remaining",
+  "vendorOverdue": "Overdue payments",
+  "budgetPlanned": "Budget planned",
+  "budgetActual": "Budget spent",
+  "budgetRemaining": "Budget remaining",
+  "occupancy": "Accommodation occupancy",
+  "menuBreakdown": "Menu breakdown"
+}

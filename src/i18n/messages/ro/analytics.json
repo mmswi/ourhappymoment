@@ -1,0 +1,17 @@
+{
+  "title": "Statistici",
+  "invited": "Invitați",
+  "confirmed": "Confirmați",
+  "declined": "Refuzați",
+  "pending": "În așteptare",
+  "attendanceRate": "Rată participare",
+  "responseRate": "Rată răspuns",
+  "invitationsSent": "Invitații trimise",
+  "vendorRemaining": "Rest de plată furnizori",
+  "vendorOverdue": "Plăți restante",
+  "budgetPlanned": "Buget planificat",
+  "budgetActual": "Buget cheltuit",
+  "budgetRemaining": "Buget rămas",
+  "occupancy": "Cazare ocupată",
+  "menuBreakdown": "Distribuție meniuri"
+}
