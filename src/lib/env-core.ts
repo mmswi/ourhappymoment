@@ -24,8 +24,9 @@ const serverEnvSchema = z.object({
   R2_ACCOUNT_ID: z.string().optional(),
   R2_ACCESS_KEY_ID: z.string().optional(),
   R2_SECRET_ACCESS_KEY: z.string().optional(),
-  R2_BUCKET: z.string().optional(),
-  R2_PUBLIC_URL: z.string().optional(),
+  R2_BUCKET_PRIVATE: z.string().optional(),
+  R2_BUCKET_PUBLIC: z.string().optional(),
+  R2_PUBLIC_BASE_URL: z.string().optional(),
   ANTHROPIC_API_KEY: z.string().optional(),
 })
 
