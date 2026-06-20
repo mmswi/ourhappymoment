@@ -19,6 +19,8 @@ import { reminderRules } from '@/features/invitations/schema/reminder-rules'
 import { menus } from '@/features/menu/schema/menus'
 import { messageTemplates } from '@/features/messaging/schema/message-templates'
 import { messages } from '@/features/messaging/schema/messages'
+import { registryContributions } from '@/features/registry/schema/registry-contributions'
+import { registryItems } from '@/features/registry/schema/registry-items'
 import { rsvps } from '@/features/rsvp/schema/rsvps'
 import { tables } from '@/features/tables/schema/tables'
 import { timelineEvents } from '@/features/timeline/schema/timeline-events'
@@ -51,6 +53,8 @@ export const schema = {
   photos,
   gallerySettings,
   galleryExports,
+  registryItems,
+  registryContributions,
   menus,
   messageTemplates,
   messages,

@@ -19,5 +19,6 @@
   "invitations.offsetXorAbsolute": "Specifică fie zile înainte, fie o dată absolută.",
   "tables.overCapacity": "Masa este plină.",
   "accommodation.overCapacity": "Capacitate depășită.",
-  "timeline.anchor": "Specifică fie o dată-oră, fie o oră (nu ambele)."
+  "timeline.anchor": "Specifică fie o dată-oră, fie o oră (nu ambele).",
+  "registry.targetRequired": "Pentru a crea un fond, setează o țintă pozitivă."
 }

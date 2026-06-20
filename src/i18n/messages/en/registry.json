@@ -1,0 +1,17 @@
+{
+  "title": "Gift registry",
+  "addItem": "Add gift",
+  "kind": "Kind",
+  "kind.cash": "Cash",
+  "kind.gift": "Gift",
+  "kind.honeymoon_fund": "Honeymoon fund",
+  "itemTitle": "Title",
+  "target": "Target",
+  "amount": "Amount",
+  "contribute": "Contribute",
+  "message": "Message",
+  "thankYou": "Thank you for your contribution!",
+  "archive": "Archive",
+  "empty": "No gifts yet.",
+  "of": "of"
+}

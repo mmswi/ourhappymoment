@@ -1,0 +1,17 @@
+{
+  "title": "Listă de cadouri",
+  "addItem": "Adaugă cadou",
+  "kind": "Tip",
+  "kind.cash": "Bani",
+  "kind.gift": "Cadou",
+  "kind.honeymoon_fund": "Fond lună de miere",
+  "itemTitle": "Titlu",
+  "target": "Țintă",
+  "amount": "Sumă",
+  "contribute": "Contribuie",
+  "message": "Mesaj",
+  "thankYou": "Mulțumim pentru contribuție!",
+  "archive": "Arhivează",
+  "empty": "Niciun cadou încă.",
+  "of": "din"
+}

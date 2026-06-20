@@ -6,6 +6,7 @@
 //   import '@/features/rsvp/events/rsvp-submitted'
 import '@/features/budget/events/budget-handlers'
 import '@/features/gallery/events/gallery-handlers'
+import '@/features/registry/events/registry-handlers'
 import '@/features/guests/events/guest-changed'
 import '@/features/rsvp/events/rsvp-changed'
 import '@/features/website/events/website-handlers'
