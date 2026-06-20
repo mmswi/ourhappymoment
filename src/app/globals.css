@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Token theme (color/spacing/type) is defined by 12-design-system-and-a11y.md.
+   This file only wires the Tailwind layers in once, imported by app/layout.tsx. */

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    # Postgres + Redis are provided for phases 03+; the M0 skeleton tests don't need them,
+    # but later integration tests do. Kept here so the gate is ready as features land.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ohm
+          POSTGRES_PASSWORD: ohm
+          POSTGRES_DB: ourhappymoment
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ohm -d ourhappymoment"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://ohm:ohm@localhost:5432/ourhappymoment
+      REDIS_URL: redis://localhost:6379
+      SESSION_SECRET: ci-session-secret-ci-session-secret-32
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_DEFAULT_LOCALE: ro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build

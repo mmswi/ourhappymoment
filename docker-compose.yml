@@ -1,0 +1,39 @@
+# Local dev infra: Postgres + Redis. The web + worker processes run on the host
+# (bun run dev / bun run worker) and connect to these. D7 (hosting) is open; this is
+# for local development only.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ohm-postgres
+    environment:
+      POSTGRES_USER: ohm
+      POSTGRES_PASSWORD: ohm
+      POSTGRES_DB: ourhappymoment
+    ports:
+      # Host port 5433 to avoid clashing with other local Postgres instances.
+      - '5433:5432'
+    volumes:
+      - ohm-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ohm -d ourhappymoment']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: ohm-redis
+    ports:
+      # Host port 6380 to avoid clashing with other local Redis instances.
+      - '6380:6379'
+    volumes:
+      - ohm-redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ohm-pgdata:
+  ohm-redisdata:
