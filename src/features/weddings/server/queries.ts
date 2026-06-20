@@ -40,6 +40,33 @@ export const listWeddingsForUser = async (userId: string): Promise<WeddingView[]
   return rows.map((row) => toWeddingView(row.weddings))
 }
 
+// Slug lookup by id (used by the magic-link entry to redirect to the public RSVP route).
+export const getWeddingSlugById = async (weddingId: string): Promise<string | null> => {
+  const rows = await db
+    .select({ slug: weddings.slug })
+    .from(weddings)
+    .where(eq(weddings.id, weddingId))
+    .limit(1)
+  return rows[0]?.slug ?? null
+}
+
+export type WeddingBasics = { coupleNames: string; slug: string; defaultLocale: string }
+
+// Basics for a guest-session-scoped page (no published gate; the caller already holds a guest
+// session bound to this wedding, which is the access proof — 01 §1).
+export const getWeddingBasicsById = async (weddingId: string): Promise<WeddingBasics | null> => {
+  const rows = await db
+    .select({
+      coupleNames: weddings.coupleNames,
+      slug: weddings.slug,
+      defaultLocale: weddings.defaultLocale,
+    })
+    .from(weddings)
+    .where(eq(weddings.id, weddingId))
+    .limit(1)
+  return rows[0] ?? null
+}
+
 // Public resolution for the guest site. Returns a PUBLISHED wedding or null. Grants NOTHING.
 export const resolveWeddingBySlug = async (slug: string): Promise<WeddingView | null> => {
   const rows = await db

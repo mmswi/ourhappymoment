@@ -11,5 +11,8 @@
   "validation.invalid_value": "Valoare neacceptată.",
   "validation.custom": "Valoare invalidă.",
   "auth.emailTaken": "Există deja un cont cu acest email.",
-  "auth.invalidCredentials": "Email sau parolă incorecte."
+  "auth.invalidCredentials": "Email sau parolă incorecte.",
+  "rsvp.needAttendee": "Selectează cel puțin un invitat care participă.",
+  "rsvp.linkInvalid": "Link invalid sau inexistent.",
+  "rsvp.linkExpired": "Linkul a expirat."
 }

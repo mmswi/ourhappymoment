@@ -5,4 +5,5 @@
 // Examples (added by their feature tasks):
 //   import '@/features/rsvp/events/rsvp-submitted'
 import '@/features/guests/events/guest-changed'
+import '@/features/rsvp/events/rsvp-changed'
 import '@/features/messaging/jobs/send-message'

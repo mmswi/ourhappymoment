@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 // THE shared derived-metric definitions (01 §5). RSVP dashboard (16), analytics (29), menu
 // summary (17), and prediction (31) MUST all use these — never re-invent counts per feature.
 // Pure functions over minimal rows; queries load the rows, cache the result (00 §5).
@@ -36,6 +38,23 @@ export type WeddingTally = {
   mealCounts: Record<string, number>
   accommodationRequests: number
 }
+
+// Schema to validate a cached tally on read (getOrSet poison-guard).
+export const weddingTallySchema = z.object({
+  invitedGroups: z.number(),
+  invitedGuests: z.number(),
+  confirmedGroups: z.number(),
+  declinedGroups: z.number(),
+  pendingGroups: z.number(),
+  attendingGuests: z.number(),
+  adultCount: z.number(),
+  childCount: z.number(),
+  attendeeCount: z.number(),
+  responseRate: z.number(),
+  attendanceRate: z.number(),
+  mealCounts: z.record(z.string(), z.number()),
+  accommodationRequests: z.number(),
+})
 
 export const computeTally = ({ groupCount, guests, rsvps }: TallyInput): WeddingTally => {
   const invitedGuests = guests.length

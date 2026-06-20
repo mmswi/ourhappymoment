@@ -1,0 +1,21 @@
+{
+  "title": "RSVPs",
+  "invited": "Invited",
+  "confirmed": "Confirmed",
+  "declined": "Declined",
+  "pending": "Pending",
+  "attendanceRate": "Attendance rate",
+  "accept": "I'll attend",
+  "decline": "I can't attend",
+  "attending": "Attending",
+  "menu": "Menu",
+  "dietary": "Dietary restrictions",
+  "message": "Message to the couple",
+  "accommodation": "I need accommodation",
+  "transport": "I need transport",
+  "submit": "Submit response",
+  "thankYou": "Thank you! Your response has been recorded.",
+  "thankYouDeclined": "Thank you for letting us know.",
+  "reopen": "Reopen",
+  "guestTitle": "Confirm your attendance"
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Confirmări",
+  "invited": "Invitați",
+  "confirmed": "Confirmați",
+  "declined": "Refuzați",
+  "pending": "În așteptare",
+  "attendanceRate": "Rată participare",
+  "accept": "Particip",
+  "decline": "Nu particip",
+  "attending": "Participă",
+  "menu": "Meniu",
+  "dietary": "Restricții alimentare",
+  "message": "Mesaj pentru miri",
+  "accommodation": "Am nevoie de cazare",
+  "transport": "Am nevoie de transport",
+  "submit": "Trimite răspunsul",
+  "thankYou": "Mulțumim! Răspunsul tău a fost înregistrat.",
+  "thankYouDeclined": "Mulțumim că ne-ai anunțat.",
+  "reopen": "Redeschide",
+  "guestTitle": "Confirmă prezența"
+}
