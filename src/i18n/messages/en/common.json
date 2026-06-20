@@ -21,5 +21,6 @@
   "state.error": "Something went wrong",
   "nav.tables": "Tables",
   "nav.vendors": "Vendors",
-  "nav.accommodation": "Accommodation"
+  "nav.accommodation": "Accommodation",
+  "nav.timeline": "Schedule"
 }

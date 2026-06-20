@@ -21,5 +21,6 @@
   "state.error": "Ceva nu a mers bine",
   "nav.tables": "Mese",
   "nav.vendors": "Furnizori",
-  "nav.accommodation": "Cazare"
+  "nav.accommodation": "Cazare",
+  "nav.timeline": "Program"
 }

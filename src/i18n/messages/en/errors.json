@@ -18,5 +18,6 @@
   "menu.referenced": "Can't delete a menu chosen by guests. Reassign them first.",
   "invitations.offsetXorAbsolute": "Provide either days-before or an absolute date.",
   "tables.overCapacity": "This table is full.",
-  "accommodation.overCapacity": "Over capacity."
+  "accommodation.overCapacity": "Over capacity.",
+  "timeline.anchor": "Set either a date-time or a time of day (not both)."
 }

@@ -1,0 +1,22 @@
+{
+  "title": "Program",
+  "add": "Adaugă moment",
+  "eventTitle": "Titlu",
+  "time": "Ora (HH:mm)",
+  "kind": "Tip",
+  "visibility": "Vizibilitate",
+  "public": "Public",
+  "plannerOnly": "Doar organizator",
+  "duration": "Durată (min)",
+  "delete": "Șterge",
+  "moveUp": "Sus",
+  "moveDown": "Jos",
+  "empty": "Niciun moment încă.",
+  "kind.ceremony": "Ceremonie",
+  "kind.welcome_drinks": "Welcome drinks",
+  "kind.dinner": "Cină",
+  "kind.first_dance": "Primul dans",
+  "kind.cake": "Tort",
+  "kind.bouquet_toss": "Aruncatul buchetului",
+  "kind.custom": "Personalizat"
+}

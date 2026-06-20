@@ -8,6 +8,7 @@ import invitationsEn from '@/i18n/messages/en/invitations.json'
 import menuEn from '@/i18n/messages/en/menu.json'
 import rsvpEn from '@/i18n/messages/en/rsvp.json'
 import tablesEn from '@/i18n/messages/en/tables.json'
+import timelineEn from '@/i18n/messages/en/timeline.json'
 import vendorsEn from '@/i18n/messages/en/vendors.json'
 import websiteEn from '@/i18n/messages/en/website.json'
 import accommodationRo from '@/i18n/messages/ro/accommodation.json'
@@ -19,6 +20,7 @@ import invitationsRo from '@/i18n/messages/ro/invitations.json'
 import menuRo from '@/i18n/messages/ro/menu.json'
 import rsvpRo from '@/i18n/messages/ro/rsvp.json'
 import tablesRo from '@/i18n/messages/ro/tables.json'
+import timelineRo from '@/i18n/messages/ro/timeline.json'
 import vendorsRo from '@/i18n/messages/ro/vendors.json'
 import websiteRo from '@/i18n/messages/ro/website.json'
 
@@ -36,6 +38,7 @@ export type Namespace =
   | 'tables'
   | 'vendors'
   | 'accommodation'
+  | 'timeline'
 
 type Catalog = Record<string, string>
 
@@ -51,6 +54,7 @@ const RO: Record<Namespace, Catalog> = {
   tables: tablesRo,
   vendors: vendorsRo,
   accommodation: accommodationRo,
+  timeline: timelineRo,
 }
 const EN: Record<Namespace, Catalog> = {
   common: commonEn,
@@ -64,6 +68,7 @@ const EN: Record<Namespace, Catalog> = {
   tables: tablesEn,
   vendors: vendorsEn,
   accommodation: accommodationEn,
+  timeline: timelineEn,
 }
 
 export const CATALOGS: Record<'ro' | 'en', Record<Namespace, Catalog>> = { ro: RO, en: EN }

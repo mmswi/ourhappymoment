@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { AppLink } from '@/components/app-link'
 import { Card } from '@/components/card'
+import { getPublicTimeline } from '@/features/timeline/server/queries'
 import { getPublicSite, type PublicSite } from '@/features/website/server/queries'
 import { formatDate } from '@/i18n/format'
 import { getRequestLocale, getTranslations } from '@/i18n/server'
@@ -39,8 +40,9 @@ const PublicWeddingPage = async ({ params }: PageProps) => {
   if (!site.canRender) notFound()
 
   const locale = await getRequestLocale()
-  const t = await getTranslations(['website', 'rsvp'], locale)
+  const t = await getTranslations(['website', 'rsvp', 'timeline'], locale)
   const days = daysUntil(site.eventDate)
+  const schedule = await getPublicTimeline(site.weddingId)
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-xl p-lg">
@@ -89,6 +91,20 @@ const PublicWeddingPage = async ({ params }: PageProps) => {
             </Card>
           )
         })}
+
+      {schedule.length > 0 ? (
+        <Card>
+          <h2 className="mb-sm font-display text-2xl">{t('timeline.title')}</h2>
+          <ol className="flex flex-col gap-xs">
+            {schedule.map((item) => (
+              <li key={item.id} className="flex gap-md text-sm">
+                <span className="w-16 text-muted">{item.timeOfDay ?? ''}</span>
+                <span>{item.title}</span>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      ) : null}
     </main>
   )
 }

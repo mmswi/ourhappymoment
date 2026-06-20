@@ -1,0 +1,22 @@
+{
+  "title": "Schedule",
+  "add": "Add event",
+  "eventTitle": "Title",
+  "time": "Time (HH:mm)",
+  "kind": "Kind",
+  "visibility": "Visibility",
+  "public": "Public",
+  "plannerOnly": "Planner only",
+  "duration": "Duration (min)",
+  "delete": "Delete",
+  "moveUp": "Up",
+  "moveDown": "Down",
+  "empty": "No events yet.",
+  "kind.ceremony": "Ceremony",
+  "kind.welcome_drinks": "Welcome drinks",
+  "kind.dinner": "Dinner",
+  "kind.first_dance": "First dance",
+  "kind.cake": "Cake",
+  "kind.bouquet_toss": "Bouquet toss",
+  "kind.custom": "Custom"
+}

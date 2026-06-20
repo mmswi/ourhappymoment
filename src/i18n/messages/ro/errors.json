@@ -18,5 +18,6 @@
   "menu.referenced": "Nu poți șterge un meniu ales de invitați. Reasignează-i întâi.",
   "invitations.offsetXorAbsolute": "Specifică fie zile înainte, fie o dată absolută.",
   "tables.overCapacity": "Masa este plină.",
-  "accommodation.overCapacity": "Capacitate depășită."
+  "accommodation.overCapacity": "Capacitate depășită.",
+  "timeline.anchor": "Specifică fie o dată-oră, fie o oră (nu ambele)."
 }

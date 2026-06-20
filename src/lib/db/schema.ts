@@ -16,6 +16,7 @@ import { messageTemplates } from '@/features/messaging/schema/message-templates'
 import { messages } from '@/features/messaging/schema/messages'
 import { rsvps } from '@/features/rsvp/schema/rsvps'
 import { tables } from '@/features/tables/schema/tables'
+import { timelineEvents } from '@/features/timeline/schema/timeline-events'
 import { vendorDocuments } from '@/features/vendors/schema/vendor-documents'
 import { vendorPayments } from '@/features/vendors/schema/vendor-payments'
 import { vendors } from '@/features/vendors/schema/vendors'
@@ -39,6 +40,7 @@ export const schema = {
   accommodations,
   rooms,
   roomAssignments,
+  timelineEvents,
   menus,
   messageTemplates,
   messages,
