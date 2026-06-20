@@ -50,6 +50,17 @@ export const getWeddingSlugById = async (weddingId: string): Promise<string | nu
   return rows[0]?.slug ?? null
 }
 
+// Single operating currency per wedding (01 §6) — money features derive currency from here, never
+// from user input.
+export const getWeddingCurrency = async (weddingId: string): Promise<string | null> => {
+  const rows = await db
+    .select({ currency: weddings.currency })
+    .from(weddings)
+    .where(eq(weddings.id, weddingId))
+    .limit(1)
+  return rows[0]?.currency ?? null
+}
+
 export type WeddingBasics = { coupleNames: string; slug: string; defaultLocale: string }
 
 // Basics for a guest-session-scoped page (no published gate; the caller already holds a guest

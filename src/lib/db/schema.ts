@@ -13,6 +13,9 @@ import { messageTemplates } from '@/features/messaging/schema/message-templates'
 import { messages } from '@/features/messaging/schema/messages'
 import { rsvps } from '@/features/rsvp/schema/rsvps'
 import { tables } from '@/features/tables/schema/tables'
+import { vendorDocuments } from '@/features/vendors/schema/vendor-documents'
+import { vendorPayments } from '@/features/vendors/schema/vendor-payments'
+import { vendors } from '@/features/vendors/schema/vendors'
 import { weddingPageSections } from '@/features/website/schema/wedding-page-sections'
 import { weddingPages } from '@/features/website/schema/wedding-pages'
 import { weddingMembers } from '@/features/weddings/schema/wedding-members'
@@ -27,6 +30,9 @@ export const schema = {
   guests,
   rsvps,
   tables,
+  vendors,
+  vendorPayments,
+  vendorDocuments,
   menus,
   messageTemplates,
   messages,

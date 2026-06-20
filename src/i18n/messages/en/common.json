@@ -19,5 +19,6 @@
   "state.loading": "Loading…",
   "state.empty": "Nothing here yet",
   "state.error": "Something went wrong",
-  "nav.tables": "Tables"
+  "nav.tables": "Tables",
+  "nav.vendors": "Vendors"
 }

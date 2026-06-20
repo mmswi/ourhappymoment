@@ -7,6 +7,7 @@ import invitationsEn from '@/i18n/messages/en/invitations.json'
 import menuEn from '@/i18n/messages/en/menu.json'
 import rsvpEn from '@/i18n/messages/en/rsvp.json'
 import tablesEn from '@/i18n/messages/en/tables.json'
+import vendorsEn from '@/i18n/messages/en/vendors.json'
 import websiteEn from '@/i18n/messages/en/website.json'
 import accountsRo from '@/i18n/messages/ro/accounts.json'
 import commonRo from '@/i18n/messages/ro/common.json'
@@ -16,6 +17,7 @@ import invitationsRo from '@/i18n/messages/ro/invitations.json'
 import menuRo from '@/i18n/messages/ro/menu.json'
 import rsvpRo from '@/i18n/messages/ro/rsvp.json'
 import tablesRo from '@/i18n/messages/ro/tables.json'
+import vendorsRo from '@/i18n/messages/ro/vendors.json'
 import websiteRo from '@/i18n/messages/ro/website.json'
 
 // Catalog composition (like lib/db/schema — not a barrel). Add one import + entry per namespace as
@@ -30,6 +32,7 @@ export type Namespace =
   | 'website'
   | 'invitations'
   | 'tables'
+  | 'vendors'
 
 type Catalog = Record<string, string>
 
@@ -43,6 +46,7 @@ const RO: Record<Namespace, Catalog> = {
   website: websiteRo,
   invitations: invitationsRo,
   tables: tablesRo,
+  vendors: vendorsRo,
 }
 const EN: Record<Namespace, Catalog> = {
   common: commonEn,
@@ -54,6 +58,7 @@ const EN: Record<Namespace, Catalog> = {
   website: websiteEn,
   invitations: invitationsEn,
   tables: tablesEn,
+  vendors: vendorsEn,
 }
 
 export const CATALOGS: Record<'ro' | 'en', Record<Namespace, Catalog>> = { ro: RO, en: EN }
