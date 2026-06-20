@@ -1,0 +1,19 @@
+// Migration + Drizzle-client composition point. NOT an import barrel: feature/app code imports
+// tables from their source module (e.g. @/features/guests/schema/guests), never from here.
+// This file only assembles the `schema` object that the Drizzle client and drizzle-kit consume.
+// It grows by one import line as each feature's tables land.
+import { users } from '@/features/accounts/schema/users'
+import { guestGroups } from '@/features/guests/schema/guest-groups'
+import { guests } from '@/features/guests/schema/guests'
+import { rsvps } from '@/features/rsvp/schema/rsvps'
+import { weddingMembers } from '@/features/weddings/schema/wedding-members'
+import { weddings } from '@/features/weddings/schema/weddings'
+
+export const schema = {
+  users,
+  weddings,
+  weddingMembers,
+  guestGroups,
+  guests,
+  rsvps,
+}

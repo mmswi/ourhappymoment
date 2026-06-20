@@ -1,0 +1,4 @@
+[test]
+# Mock the `server-only` guard to a no-op so integration tests can import server/ modules
+# (which carry `import 'server-only'`). Without this, `server-only` throws on import under bun test.
+preload = ["./src/test/setup.ts"]
