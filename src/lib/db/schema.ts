@@ -2,6 +2,9 @@
 // tables from their source module (e.g. @/features/guests/schema/guests), never from here.
 // This file only assembles the `schema` object that the Drizzle client and drizzle-kit consume.
 // It grows by one import line as each feature's tables land.
+import { accommodations } from '@/features/accommodation/schema/accommodations'
+import { roomAssignments } from '@/features/accommodation/schema/room-assignments'
+import { rooms } from '@/features/accommodation/schema/rooms'
 import { magicLinks } from '@/features/accounts/schema/magic-links'
 import { users } from '@/features/accounts/schema/users'
 import { guestGroups } from '@/features/guests/schema/guest-groups'
@@ -33,6 +36,9 @@ export const schema = {
   vendors,
   vendorPayments,
   vendorDocuments,
+  accommodations,
+  rooms,
+  roomAssignments,
   menus,
   messageTemplates,
   messages,

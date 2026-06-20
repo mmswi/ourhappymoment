@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/config'
+import accommodationEn from '@/i18n/messages/en/accommodation.json'
 import accountsEn from '@/i18n/messages/en/accounts.json'
 import commonEn from '@/i18n/messages/en/common.json'
 import errorsEn from '@/i18n/messages/en/errors.json'
@@ -9,6 +10,7 @@ import rsvpEn from '@/i18n/messages/en/rsvp.json'
 import tablesEn from '@/i18n/messages/en/tables.json'
 import vendorsEn from '@/i18n/messages/en/vendors.json'
 import websiteEn from '@/i18n/messages/en/website.json'
+import accommodationRo from '@/i18n/messages/ro/accommodation.json'
 import accountsRo from '@/i18n/messages/ro/accounts.json'
 import commonRo from '@/i18n/messages/ro/common.json'
 import errorsRo from '@/i18n/messages/ro/errors.json'
@@ -33,6 +35,7 @@ export type Namespace =
   | 'invitations'
   | 'tables'
   | 'vendors'
+  | 'accommodation'
 
 type Catalog = Record<string, string>
 
@@ -47,6 +50,7 @@ const RO: Record<Namespace, Catalog> = {
   invitations: invitationsRo,
   tables: tablesRo,
   vendors: vendorsRo,
+  accommodation: accommodationRo,
 }
 const EN: Record<Namespace, Catalog> = {
   common: commonEn,
@@ -59,6 +63,7 @@ const EN: Record<Namespace, Catalog> = {
   invitations: invitationsEn,
   tables: tablesEn,
   vendors: vendorsEn,
+  accommodation: accommodationEn,
 }
 
 export const CATALOGS: Record<'ro' | 'en', Record<Namespace, Catalog>> = { ro: RO, en: EN }

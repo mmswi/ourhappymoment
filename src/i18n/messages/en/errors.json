@@ -17,5 +17,6 @@
   "rsvp.linkExpired": "This link has expired.",
   "menu.referenced": "Can't delete a menu chosen by guests. Reassign them first.",
   "invitations.offsetXorAbsolute": "Provide either days-before or an absolute date.",
-  "tables.overCapacity": "This table is full."
+  "tables.overCapacity": "This table is full.",
+  "accommodation.overCapacity": "Over capacity."
 }

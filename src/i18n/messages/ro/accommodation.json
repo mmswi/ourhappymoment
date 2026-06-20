@@ -1,0 +1,23 @@
+{
+  "title": "Cazare",
+  "add": "Adaugă cazare",
+  "name": "Nume",
+  "type": "Tip",
+  "address": "Adresă",
+  "capacity": "Capacitate",
+  "addRoom": "Adaugă cameră",
+  "roomName": "Nume cameră",
+  "assign": "Alocă grup",
+  "group": "Familie/grup",
+  "occupancy": "Persoane",
+  "unassign": "Elimină",
+  "delete": "Șterge",
+  "empty": "Nicio cazare încă.",
+  "map": "Deschide pe hartă",
+  "myAccommodation": "Cazarea mea",
+  "none": "Nu ai încă o cazare alocată.",
+  "type.hotel": "Hotel",
+  "type.airbnb": "Airbnb",
+  "type.guest_house": "Pensiune",
+  "type.apartment": "Apartament"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Accommodation",
+  "add": "Add accommodation",
+  "name": "Name",
+  "type": "Type",
+  "address": "Address",
+  "capacity": "Capacity",
+  "addRoom": "Add room",
+  "roomName": "Room name",
+  "assign": "Assign group",
+  "group": "Family/group",
+  "occupancy": "People",
+  "unassign": "Remove",
+  "delete": "Delete",
+  "empty": "No accommodation yet.",
+  "map": "Open in maps",
+  "myAccommodation": "My accommodation",
+  "none": "You don't have an assignment yet.",
+  "type.hotel": "Hotel",
+  "type.airbnb": "Airbnb",
+  "type.guest_house": "Guest house",
+  "type.apartment": "Apartment"
+}

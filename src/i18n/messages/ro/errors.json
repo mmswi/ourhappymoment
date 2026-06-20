@@ -17,5 +17,6 @@
   "rsvp.linkExpired": "Linkul a expirat.",
   "menu.referenced": "Nu poți șterge un meniu ales de invitați. Reasignează-i întâi.",
   "invitations.offsetXorAbsolute": "Specifică fie zile înainte, fie o dată absolută.",
-  "tables.overCapacity": "Masa este plină."
+  "tables.overCapacity": "Masa este plină.",
+  "accommodation.overCapacity": "Capacitate depășită."
 }

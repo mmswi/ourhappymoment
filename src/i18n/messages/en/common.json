@@ -20,5 +20,6 @@
   "state.empty": "Nothing here yet",
   "state.error": "Something went wrong",
   "nav.tables": "Tables",
-  "nav.vendors": "Vendors"
+  "nav.vendors": "Vendors",
+  "nav.accommodation": "Accommodation"
 }

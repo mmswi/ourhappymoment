@@ -20,5 +20,6 @@
   "state.empty": "Nimic de afișat încă",
   "state.error": "Ceva nu a mers bine",
   "nav.tables": "Mese",
-  "nav.vendors": "Furnizori"
+  "nav.vendors": "Furnizori",
+  "nav.accommodation": "Cazare"
 }
