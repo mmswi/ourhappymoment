@@ -12,6 +12,8 @@ const serverEnvSchema = z.object({
   ARGON2_MEMORY_KIB: z.coerce.number().int().positive().default(19456),
   ARGON2_TIME_COST: z.coerce.number().int().positive().default(2),
   ARGON2_PARALLELISM: z.coerce.number().int().positive().default(1),
+  // worker (05): per-queue concurrency
+  WORKER_CONCURRENCY: z.coerce.number().int().positive().default(5),
   // public app url (also used server-side to build absolute links: magic links etc.)
   NEXT_PUBLIC_APP_URL: z.string().url().default('http://localhost:3000'),
   // providers — all worker-only, behind interfaces (README §3). Optional in dev/test.

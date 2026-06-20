@@ -1,0 +1,8 @@
+// Explicit registration point for the worker. Importing a feature's event-handler / job module
+// runs its subscribe()/defineJob() side effects, putting it in the registry the worker dispatches
+// from. NO barrels — add one explicit import line per handler/job module as features land.
+//
+// Examples (added by their feature tasks):
+//   import '@/features/rsvp/events/rsvp-submitted'
+//   import '@/features/messaging/jobs/send-invitation'
+export {}
