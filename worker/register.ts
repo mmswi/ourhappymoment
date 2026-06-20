@@ -4,5 +4,4 @@
 //
 // Examples (added by their feature tasks):
 //   import '@/features/rsvp/events/rsvp-submitted'
-//   import '@/features/messaging/jobs/send-invitation'
-export {}
+import '@/features/messaging/jobs/send-message'

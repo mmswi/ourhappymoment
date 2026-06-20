@@ -15,6 +15,13 @@
       "when": 1781936522860,
       "tag": "0001_tiresome_silver_sable",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1781937330004,
+      "tag": "0002_cultured_black_crow",
+      "breakpoints": true
     }
   ]
 }
