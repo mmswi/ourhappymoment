@@ -18,5 +18,6 @@
   "nav.logout": "Deconectare",
   "state.loading": "Se încarcă…",
   "state.empty": "Nimic de afișat încă",
-  "state.error": "Ceva nu a mers bine"
+  "state.error": "Ceva nu a mers bine",
+  "nav.tables": "Mese"
 }

@@ -18,5 +18,6 @@
   "nav.logout": "Log out",
   "state.loading": "Loading…",
   "state.empty": "Nothing here yet",
-  "state.error": "Something went wrong"
+  "state.error": "Something went wrong",
+  "nav.tables": "Tables"
 }

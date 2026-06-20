@@ -22,7 +22,7 @@ const WeddingOverviewPage = async ({ params }: PageProps) => {
   const locale = await getRequestLocale({ userLocale: user?.locale })
   const t = await getTranslations(['common'], locale)
 
-  const sections = ['guests', 'rsvp', 'menu', 'website', 'invitations'] as const
+  const sections = ['guests', 'rsvp', 'menu', 'tables', 'website', 'invitations'] as const
 
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-lg p-lg">

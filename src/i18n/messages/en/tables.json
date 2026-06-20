@@ -1,0 +1,18 @@
+{
+  "title": "Seating planner",
+  "addTable": "Add table",
+  "name": "Table name",
+  "capacity": "Seats",
+  "kind": "Kind",
+  "kind.regular": "Regular",
+  "kind.couple": "Couple table",
+  "kind.vip": "VIP",
+  "unseated": "Unseated guests",
+  "seat": "Seat here",
+  "unseat": "Remove",
+  "delete": "Delete table",
+  "empty": "No tables yet. Add the first table.",
+  "full": "Full",
+  "seatedAt": "{name} seated at {table}",
+  "removedFrom": "{name} removed from table"
+}

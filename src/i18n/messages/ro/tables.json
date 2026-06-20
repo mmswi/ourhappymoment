@@ -1,0 +1,18 @@
+{
+  "title": "Aranjare mese",
+  "addTable": "Adaugă masă",
+  "name": "Nume masă",
+  "capacity": "Locuri",
+  "kind": "Tip",
+  "kind.regular": "Obișnuită",
+  "kind.couple": "Masa mirilor",
+  "kind.vip": "VIP",
+  "unseated": "Invitați neașezați",
+  "seat": "Așază aici",
+  "unseat": "Scoate",
+  "delete": "Șterge masa",
+  "empty": "Nicio masă încă. Adaugă prima masă.",
+  "full": "Plin",
+  "seatedAt": "{name} așezat la {table}",
+  "removedFrom": "{name} scos de la masă"
+}

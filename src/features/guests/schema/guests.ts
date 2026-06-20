@@ -1,6 +1,7 @@
 import { boolean, index, integer, pgTable, text, uuid } from 'drizzle-orm/pg-core'
 import { guestGroups } from '@/features/guests/schema/guest-groups'
 import { menus } from '@/features/menu/schema/menus'
+import { tables } from '@/features/tables/schema/tables'
 import { weddings } from '@/features/weddings/schema/weddings'
 import { timestamps } from '@/lib/db/columns'
 import { ageBandEnum } from '@/lib/db/enums'
@@ -25,7 +26,7 @@ export const guests = pgTable(
     ageBand: ageBandEnum('age_band').notNull().default('adult'),
     isPrimaryContact: boolean('is_primary_contact').notNull().default(false),
     isAttending: boolean('is_attending'), // NULL until the household responds
-    tableId: uuid('table_id'), // FK → tables.id added in 20
+    tableId: uuid('table_id').references(() => tables.id, { onDelete: 'set null' }), // seating (20)
     seatNumber: integer('seat_number'),
     menuId: uuid('menu_id').references(() => menus.id, { onDelete: 'set null' }), // menu (17)
     dietary: text('dietary'),

@@ -12,6 +12,7 @@ import { menus } from '@/features/menu/schema/menus'
 import { messageTemplates } from '@/features/messaging/schema/message-templates'
 import { messages } from '@/features/messaging/schema/messages'
 import { rsvps } from '@/features/rsvp/schema/rsvps'
+import { tables } from '@/features/tables/schema/tables'
 import { weddingPageSections } from '@/features/website/schema/wedding-page-sections'
 import { weddingPages } from '@/features/website/schema/wedding-pages'
 import { weddingMembers } from '@/features/weddings/schema/wedding-members'
@@ -25,6 +26,7 @@ export const schema = {
   guestGroups,
   guests,
   rsvps,
+  tables,
   menus,
   messageTemplates,
   messages,

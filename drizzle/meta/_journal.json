@@ -43,6 +43,13 @@
       "when": 1781940996608,
       "tag": "0005_violet_spyke",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1781941465135,
+      "tag": "0006_smooth_captain_britain",
+      "breakpoints": true
     }
   ]
 }
