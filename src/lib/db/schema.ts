@@ -27,6 +27,8 @@ import { timelineEvents } from '@/features/timeline/schema/timeline-events'
 import { vendorDocuments } from '@/features/vendors/schema/vendor-documents'
 import { vendorPayments } from '@/features/vendors/schema/vendor-payments'
 import { vendors } from '@/features/vendors/schema/vendors'
+import { savedVenues } from '@/features/venue-discovery/schema/saved-venues'
+import { venues } from '@/features/venue-discovery/schema/venues'
 import { weddingPageSections } from '@/features/website/schema/wedding-page-sections'
 import { weddingPages } from '@/features/website/schema/wedding-pages'
 import { weddingMembers } from '@/features/weddings/schema/wedding-members'
@@ -55,6 +57,8 @@ export const schema = {
   galleryExports,
   registryItems,
   registryContributions,
+  venues,
+  savedVenues,
   menus,
   messageTemplates,
   messages,

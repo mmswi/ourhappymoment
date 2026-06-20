@@ -1,0 +1,23 @@
+{
+  "title": "Venues",
+  "city": "City",
+  "capacity": "Capacity (guests)",
+  "priceBand": "Budget",
+  "search": "Search",
+  "save": "Save",
+  "saved": "Saved venues",
+  "remove": "Remove",
+  "empty": "No venues found. Try relaxing the filters.",
+  "openMap": "View on map",
+  "directions": "Directions",
+  "anyPrice": "Any budget",
+  "type.restaurant": "Restaurant",
+  "type.wedding_venue": "Wedding venue",
+  "type.event_hall": "Event hall",
+  "type.garden": "Garden",
+  "type.hotel": "Hotel",
+  "price.budget": "Budget",
+  "price.moderate": "Moderate",
+  "price.premium": "Premium",
+  "price.luxury": "Luxury"
+}

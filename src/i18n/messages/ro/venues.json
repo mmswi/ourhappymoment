@@ -1,0 +1,23 @@
+{
+  "title": "Locații",
+  "city": "Oraș",
+  "capacity": "Capacitate (invitați)",
+  "priceBand": "Buget",
+  "search": "Caută",
+  "save": "Salvează",
+  "saved": "Locații salvate",
+  "remove": "Elimină",
+  "empty": "Nicio locație găsită. Relaxează filtrele.",
+  "openMap": "Vezi pe hartă",
+  "directions": "Direcții",
+  "anyPrice": "Orice buget",
+  "type.restaurant": "Restaurant",
+  "type.wedding_venue": "Sală de nuntă",
+  "type.event_hall": "Sală de evenimente",
+  "type.garden": "Grădină",
+  "type.hotel": "Hotel",
+  "price.budget": "Economic",
+  "price.moderate": "Moderat",
+  "price.premium": "Premium",
+  "price.luxury": "Lux"
+}
