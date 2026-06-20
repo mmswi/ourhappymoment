@@ -19,7 +19,11 @@ const nextConfig: NextConfig = {
   // D7 (hosting) open: no platform adapter, no edge runtime, no vendor build step.
   experimental: {
     // Server Actions are used pervasively; keep payload sane for media metadata.
-    serverActions: { bodySizeLimit: '2mb' },
+    // allowedOrigins enforces same-origin on action POSTs (CSRF baseline, 07 §4).
+    serverActions: {
+      bodySizeLimit: '2mb',
+      allowedOrigins: ['localhost:3000'],
+    },
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
